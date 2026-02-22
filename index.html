@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASABI GAME ZONE | Samarkand</title>
+    <style>
+        :root {
+            --std: #00f2ff;
+            --vip: #ffcc00;
+            --prem: #39ff14;
+            --bg: #0a0a0a;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle at center, #1a1a1d 0%, #050505 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* НАВИГАЦИЯ */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .nav-links {
+            display: flex; justify-content: center; gap: 30px; padding: 15px;
+        }
+        .nav-links a {
+            color: #fff; text-decoration: none; font-weight: 800;
+            text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--std); }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 12vw, 8rem); margin: 0;
+            text-transform: uppercase; font-weight: 900;
+            text-shadow: 5px 5px 0px #ff00ff, -5px -5px 0px var(--std);
+            line-height: 0.9;
+        }
+        .hero p { letter-spacing: 10px; color: #fff; text-transform: uppercase; margin-top: 20px; font-weight: 300; }
+
+        /* СЕКЦИИ */
+        .section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; text-align: center; }
+        .section-title { font-size: 3rem; margin-bottom: 60px; text-transform: uppercase; letter-spacing: 8px; font-weight: 900; }
+        
+        .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        
+        /* КАРТОЧКИ */
+        .card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 25px; padding: 35px; width: 320px;
+            text-align: left; transition: 0.4s;
+        }
+        .card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.07); }
+        
+        .label { color: rgba(255,255,255,0.4); font-size: 0.7rem; text-transform: uppercase; display: block; margin-bottom: 5px; }
+        .val { display: block; margin-bottom: 20px; font-weight: bold; font-size: 1.2rem; color: #fff; }
+
+        /* КНОПКИ */
+        .btn {
+            display: inline-block; margin-top: 40px;
+            padding: 18px 50px; border-radius: 50px;
+            text-decoration: none; font-weight: 900;
+            text-transform: uppercase; transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+        /* ЦВЕТА СЕКЦИЙ */
+        .std-card { border: 1px solid var(--std); box-shadow: 0 0 20px rgba(0,242,255,0.1); }
+        .std-text { color: var(--std); }
+        .std-btn { background: var(--std); color: #000; box-shadow: 0 10px 30px rgba(0,242,255,0.3); }
+
+        .vip-card { border: 1px solid var(--vip); box-shadow: 0 0 20px rgba(255,204,0,0.1); }
+        .vip-text { color: var(--vip); }
+        .vip-btn { background: var(--vip); color: #000; box-shadow: 0 10px 30px rgba(255,204,0,0.3); }
+
+        .prem-card { border: 1px solid var(--prem); box-shadow: 0 0 20px rgba(57,255,20,0.1); }
+        .prem-text { color: var(--prem); }
+        .prem-btn { background: var(--prem); color: #000; box-shadow: 0 10px 30px rgba(57,255,20,0.3); }
+
+        /* ИГРЫ */
+        .game-badge {
+            background: rgba(255,255,255,0.05); padding: 15px 30px; border-radius: 15px;
+            border: 1px solid #333; margin: 8px; display: inline-block;
+            font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        hr { border: 0; height: 1px; background: rgba(255,255,255,0.1); margin: 80px auto; width: 70%; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-links">
+        <a href="#std">Standard</a>
+        <a href="#vip">VIP Room</a>
+        <a href="#prem">Premium</a>
+        <a href="#games">Games</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <p>Samarkand Cyber Center</p>
+    <h1>WASABI</h1>
+    <p>Ultimate Game Zone</p>
+    <a href="#std" class="btn" style="border: 2px solid #fff; color: #fff; margin-top: 60px;">Выбрать железо</a>
+</section>
+
+<section class="section" id="std">
+    <h2 class="section-title">Standard <span class="std-text">Room</span></h2>
+    <div class="grid">
+        <div class="card std-card">
+            <h3 class="std-text">System</h3>
+            <span class="label">CPU</span> <span class="val">i5 12400F</span>
+            <span class="label">GPU</span> <span class="val">RTX 2060 SUPER</span>
+            <span class="label">RAM</span> <span class="val">16 GB DDR4</span>
+        </div>
+        <div class="card std-card">
+            <h3 class="std-text">Peripherals</h3>
+            <span class="label">Monitor</span> <span class="val">280 Hz Smooth</span>
+            <span class="label">Mouse</span> <span class="val">ATK A9</span>
+            <span class="label">Keyboard</span> <span class="val">NEO Mechanical</span>
+        </div>
+    </div>
+    <a href="tel:+998945393333" class="btn std-btn">Забронировать</a>
+</section>
+
+<hr>
+
+<section class="section" id="vip">
+    <h2 class="section-title">VIP <span class="vip-text">Zone</span></h2>
+    <div class="grid">
+        <div class="card vip-card">
+            <h3 class="vip-text">Power</h3>
+            <span class="label">CPU</span> <span class="val">Ryzen 5 7600X</span>
+            <span class="label">GPU</span> <span class="val">RTX 5060</span>
+            <span class="label">RAM</span> <span class="val">16 GB DDR5</span>
+        </div>
+        <div class="card vip-card">
+            <h3 class="vip-text">Gear</h3>
+            <span class="label">Monitor</span> <span class="val">300 Hz Fast IPS</span>
+            <span class="label">Mouse</span> <span class="val">ATK A9</span>
+            <span class="label">Keyboard</span> <span class="val">VGN N75</span>
+        </div>
+    </div>
+    <a href="tel:+998945393333" class="btn vip-btn">Забронировать VIP</a>
+</section>
+
+<hr>
+
+<section class="section" id="prem">
+    <h2 class="section-title">Premium <span class="prem-text">Alienware</span></h2>
+    <div class="grid">
+        <div class="card prem-card">
+            <h3 class="prem-text">God Mode</h3>
+            <span class="label">CPU</span> <span class="val">Ryzen 7 7800X3D</span>
+            <span class="label">GPU</span> <span class="val">RTX 5060 Ti</span>
+            <span class="label">Storage</span> <span class="val">1 TB NVMe SSD</span>
+        </div>
+        <div class="card prem-card">
+            <h3 class="prem-text">Endgame Gear</h3>
+            <span class="label">Monitor</span> <span class="val" style="color: var(--prem); font-size: 1.6rem;">500 Hz Alienware</span>
+            <span class="label">Mouse</span> <span class="val">Logitech Superlight 2</span>
+            <span class="label">Keyboard</span> <span class="val">G Pro X Rapid Trigger</span>
+        </div>
+    </div>
+    <a href="tel:+998945393333" class="btn prem-btn">Забронировать Premium</a>
+</section>
+
+<section class="section" id="games">
+    <h2 class="section-title">Available <span style="color: #ff00ff;">Games</span></h2>
+    <div style="max-width: 900px; margin: 0 auto;">
+        <span class="game-badge">Counter-Strike 2</span>
+        <span class="game-badge">Dota 2</span>
+        <span class="game-badge">PUBG</span>
+        <span class="game-badge">GTA V</span>
+        <span class="game-badge">Forza Horizon 5</span>
+    </div>
+</section>
+
+<footer style="padding: 60px; text-align: center; border-top: 1px solid #111; background: #000;">
+    <p style="letter-spacing: 5px; color: #444;">&copy; 2026 WASABI GAME ZONE</p>
+    <p style="color: #fff; font-size: 1.2rem; margin-top: 20px;">ADMIN: +998 94 539 33 33</p>
+</footer>
+
+</body>
+</html>
